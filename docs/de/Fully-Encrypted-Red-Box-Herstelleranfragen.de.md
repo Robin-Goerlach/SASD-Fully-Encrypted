@@ -4,7 +4,7 @@
 
 [English version](../en/Fully-Encrypted-Red-Box-Vendor-Inquiries.en.md)
 
-Die Anfragen sind für den technischen Support bzw. die Produktentwicklung bestimmt. RealSense bietet ein [Kontaktformular](https://www.realsenseai.com/contact/) an. Das für den BK2121U veröffentlichte [IriTech-Datenblatt](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) nennt `collaboration@iritech.com` als technischen Kontakt. Nur freigegebene, nicht vertrauliche Aussagen und Quellen sollen ins öffentliche Repository gelangen.
+Die Anfragen sind für den technischen Support bzw. die Produktentwicklung bestimmt. Für das Gesichtsprodukt ist das [Kontaktformular von RealSenseID](https://realsenseid.com/contact) vorgesehen. IriTech bietet ein [Kontaktformular](https://iritech.com/contact-us/) an. Das für den BK2121U veröffentlichte [IriTech-Datenblatt](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) nennt `collaboration@iritech.com` als technischen Kontakt. Nur freigegebene, nicht vertrauliche Aussagen und Quellen sollen ins öffentliche Repository gelangen.
 
 ## Anfrage an RealSense
 
@@ -52,9 +52,9 @@ Fully-Encrypted
 
 ## Antwortprüfung im Projekt
 
-Für jede Frage dokumentieren wir Status, genaue Konfiguration, Beleg, Prüffall und offene Einschränkung. Eine Produktbeschreibung, eine Benutzer-ID, getrennt signierte Exporte oder eine allgemeine PAD-Bescheinigung genügen für die vollständige Freigabekette nicht. Wenn der Hersteller keine authentifizierte Aussage zum konkreten Abgleich anbietet, prüfen wir den vom Hersteller belegten, erzwungenen Verwaltungsweg aus der [Sensorprüfung](./Fully-Encrypted-Red-Box-Sensorpruefung.de.md). Der [Laborprüfplan](./Fully-Encrypted-Red-Box-Biometrie-Laborpruefplan.de.md) verknüpft die Antworten mit der TA-Entscheidung.
+Für jede Frage dokumentieren wir Status, genaue Konfiguration, Beleg, Prüffall und offene Einschränkung. Eine Produktbeschreibung, eine Benutzer-ID, getrennt signierte Exporte oder eine allgemeine PAD-Bescheinigung genügen für die vollständige Freigabekette nicht. Wenn der Hersteller keine authentifizierte Aussage zum konkreten Abgleich anbietet, prüfen wir den vom Hersteller belegten, erzwungenen Verwaltungsweg aus der [Sensorprüfung](./Fully-Encrypted-Red-Box-Sensorpruefung.de.md). Der [Laborprüfplan](./Fully-Encrypted-Red-Box-Biometrie-Laborpruefplan.de.md) verknüpft die Antworten mit der TA-Entscheidung. Die [Liste der offenen Herstellernachweise](./Fully-Encrypted-Red-Box-Offene-Herstellernachweise.de.md) ordnet beide Anfragen den Abnahmekriterien zu.
 
 ## Referenzen
 
-- [RealSense-Kontaktformular](https://www.realsenseai.com/contact/) · [F50x Product Documentation](https://dev.realsenseai.com/wp-content/uploads/2026/09/RealSense_ID_F50X_Product_Documentation.pdf), §§ 5, 6 und 7 · [RealSenseID SDK](https://github.com/realsenseai/RealSenseID/tree/a646592530db31d329334858ef5a022f99e9f2c9).
+- [RealSenseID-Kontaktformular](https://realsenseid.com/contact) · [F50x Product Documentation](https://dev.realsenseai.com/wp-content/uploads/2026/09/RealSense_ID_F50X_Product_Documentation.pdf), §§ 5, 6 und 7 · [RealSenseID SDK](https://github.com/realsenseai/RealSenseID/tree/a646592530db31d329334858ef5a022f99e9f2c9).
 - [IriTech BK2121U – Datenblatt mit Kontaktangaben](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) · [IDDK 2000 .NET API Reference Manual, v1.4](https://iritech.com/wp-content/uploads/2022/03/IDDK-2000-API-Reference-Manual-for-.NET_.pdf), §§ 3.4–3.6 und 3.8 · [MOSIP Marketplace BK2121U](https://marketplace.mosip.io/products/200).

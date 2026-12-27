@@ -4,7 +4,7 @@
 
 [Deutsche Fassung](../de/Fully-Encrypted-Red-Box-Herstelleranfragen.de.md)
 
-The inquiries are addressed to technical support or product engineering. RealSense provides a [contact form](https://www.realsenseai.com/contact/). The published [IriTech BK2121U datasheet](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) lists `collaboration@iritech.com` for technical support. Only cleared, non-confidential statements and references belong in the public repository.
+The inquiries are addressed to technical support or product engineering. Use the [RealSenseID contact form](https://realsenseid.com/contact) for the facial authentication product. IriTech provides a [contact form](https://iritech.com/contact-us/). The published [IriTech BK2121U datasheet](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) lists `collaboration@iritech.com` for technical support. Only cleared, non-confidential statements and references belong in the public repository.
 
 ## Inquiry for RealSense
 
@@ -52,9 +52,9 @@ Fully-Encrypted
 
 ## Evaluating responses within the project
 
-For each question, record its status, exact configuration, supporting evidence, test case, and remaining limitation. A product description, user ID, separately signed exports, or general PAD certificate is insufficient evidence of the full release chain. If the vendor provides no authenticated statement for each match, evaluate the vendor-substantiated enforced administration path in the [sensor evidence review](./Fully-Encrypted-Red-Box-Sensor-Evidence.en.md). The [laboratory acceptance plan](./Fully-Encrypted-Red-Box-Biometric-Lab-Plan.en.md) maps the responses to TA decisions.
+For each question, record its status, exact configuration, supporting evidence, test case, and remaining limitation. A product description, user ID, separately signed exports, or general PAD certificate is insufficient evidence of the full release chain. If the vendor provides no authenticated statement for each match, evaluate the vendor-substantiated enforced administration path in the [sensor evidence review](./Fully-Encrypted-Red-Box-Sensor-Evidence.en.md). The [laboratory acceptance plan](./Fully-Encrypted-Red-Box-Biometric-Lab-Plan.en.md) maps the responses to TA decisions. The [open vendor evidence list](./Fully-Encrypted-Red-Box-Open-Vendor-Evidence.en.md) maps both inquiries to the acceptance criteria.
 
 ## References
 
-- [RealSense contact form](https://www.realsenseai.com/contact/) · [F50x Product Documentation](https://dev.realsenseai.com/wp-content/uploads/2026/09/RealSense_ID_F50X_Product_Documentation.pdf), §§ 5, 6 and 7 · [RealSenseID SDK](https://github.com/realsenseai/RealSenseID/tree/a646592530db31d329334858ef5a022f99e9f2c9).
+- [RealSenseID contact form](https://realsenseid.com/contact) · [F50x Product Documentation](https://dev.realsenseai.com/wp-content/uploads/2026/09/RealSense_ID_F50X_Product_Documentation.pdf), §§ 5, 6 and 7 · [RealSenseID SDK](https://github.com/realsenseai/RealSenseID/tree/a646592530db31d329334858ef5a022f99e9f2c9).
 - [IriTech BK2121U – datasheet with technical contact](https://www.unhcr.org/uk/sites/uk/files/2023-05/2023-itb-046-annex-a2-irishield-bk2121u-lot2_66.pdf) · [IDDK 2000 .NET API Reference Manual, v1.4](https://iritech.com/wp-content/uploads/2022/03/IDDK-2000-API-Reference-Manual-for-.NET_.pdf), §§ 3.4–3.6 and 3.8 · [MOSIP Marketplace BK2121U](https://marketplace.mosip.io/products/200).

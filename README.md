@@ -27,6 +27,10 @@ The application can show an unlock prompt. The enforcement belongs to a protecte
 
 For the reference lab, the project selected an **NXP i.MX 8M Plus EVK, OP-TEE, and external YubiKeys**. The design prioritizes a separate paired terminal for protected passphrase entry and trusted confirmation. Facial and iris sensor candidates are being assessed for a fresh result that the protected component can verify. The terminal, sensor integration, and complete offline release chain still need evidence. The two documents on the lab and trusted paths describe what would count as a successful result.
 
+![Concept image of the Red Box terminal showing protected entry, a masked container passphrase, and a local keyboard](./docs/assets/red-box-passphrase-concept.png)
+
+*Interface concept for protected passphrase entry on the separate terminal. Continue submits the entry for the current operation. Red Box also requires the enrolled YubiKey and fresh biometrics.*
+
 ## Security scope and recovery
 
 - **Locked data.** The model covers local container files and encrypted backups, including copies an attacker can inspect on another system. It distinguishes integrity of a version from evidence that the version is the latest.
@@ -46,6 +50,7 @@ The long-term research scope also considers volumes and other forms of cross-pla
 | Which existing platforms and devices are candidates for offline use | [Offline Platform Assessment](./docs/en/Fully-Encrypted-Red-Box-Platforms.en.md) |
 | The reference bench, candidate sensors, and what to test | [Lab Setup and Sensor Comparison](./docs/en/Fully-Encrypted-Red-Box-Lab-Setup.en.md) |
 | How passphrase entry and fresh biometric evidence reach OP-TEE | [Trusted Paths into OP-TEE](./docs/en/Fully-Encrypted-Red-Box-Trusted-Paths.en.md) |
+| The dedicated terminal, its offline pairing, and the acceptance checks | [STM32 Red Box Lab Setup](./docs/en/Fully-Encrypted-Red-Box-STM32-Lab-Setup.en.md) |
 | Existing encryption systems and the design questions they raise | [Encryption Software Reference Study](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
 
 The planned sequence starts with the portable password-or-passphrase container and verified recovery. Hardware-bound profiles follow when their enforcement has been qualified. Red Box requires evidence for the entire chain, from trusted input and capture through persistent key protection and offline recovery.

@@ -27,6 +27,10 @@ Die Anwendung kann die Aufforderung zum Entsperren anzeigen. Die Durchsetzung de
 
 Als Referenz für das Labor dienen ein **NXP i.MX 8M Plus EVK, OP-TEE und externe YubiKeys**. Für Passphraseneingabe und vertrauenswürdige Bestätigung soll zuerst eine getrennte, gepaarte Bedieneinheit geprüft werden. Für Gesicht und Iris werden Sensoren betrachtet, deren Ergebnis die geschützte Komponente als frisch verifizieren kann. Die konkrete Bedieneinheit, die Sensorintegration und die vollständige Offline-Freigabekette sind noch nachzuweisen. Laborplan und Vertrauenspfade legen fest, woran der Nachweis gemessen wird.
 
+![Konzeptgrafik der Red-Box-Bedieneinheit mit geschützter Eingabe, maskierter Container-Passphrase und lokaler Tastatur](./docs/assets/red-box-passphrase-concept.png)
+
+*Konzeptansicht der geschützten Passphraseneingabe auf der separaten Bedieneinheit. Weiter übergibt die Eingabe für den aktuellen Vorgang. Die Red Box verlangt zusätzlich den registrierten YubiKey und frische Biometrie.*
+
 ## Schutzumfang und Wiederherstellung
 
 - **Gesperrte Daten.** Das Modell erfasst lokale Containerdateien und verschlüsselte Sicherungen, auch bei Kopien auf einem System unter fremder Kontrolle. Die Integrität einer Version und der Nachweis, dass sie die neueste ist, sind getrennte Schutzziele.
@@ -46,6 +50,7 @@ Die langfristige Recherche betrachtet auch verschlüsselte Volumes und andere Fo
 | Welche Plattformen und Geräte als Kandidaten für den Offline-Betrieb infrage kommen | [Offline-Plattformprüfung](./docs/de/Fully-Encrypted-Red-Box-Plattformen.de.md) |
 | Wie der Laboraufbau aussieht, welche Sensoren verglichen werden und was zu prüfen ist | [Testaufbau und Sensorvergleich](./docs/de/Fully-Encrypted-Red-Box-Testaufbau.de.md) |
 | Wie Passphrase und Nachweis frischer Biometrie geschützt bis in OP-TEE gelangen sollen | [Vertrauenspfade bis in OP-TEE](./docs/de/Fully-Encrypted-Red-Box-Vertrauenspfade.de.md) |
+| Wie die STM32-Bedieneinheit offline gekoppelt und abgenommen werden soll | [STM32-Laboraufbau für die Red Box](./docs/de/Fully-Encrypted-Red-Box-STM32-Laboraufbau.de.md) |
 | Welche vorhandenen Verschlüsselungssysteme als Referenz untersucht wurden | [Referenzstudie zu Verschlüsselungssoftware, Englisch](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
 
 Die geplante Reihenfolge beginnt mit dem portablen Passwort- oder Passphrasencontainer und einer nachgewiesenen Wiederherstellung. Hardwaregebundene Stufen folgen, sobald ihre Freigaberegeln überprüft sind. Die Red Box setzt einen Nachweis für die gesamte Kette voraus, von geschützter Eingabe und Erfassung über die Schlüsselverwahrung bis zur Offline-Wiederherstellung.

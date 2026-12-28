@@ -52,6 +52,7 @@ The long-term research scope also considers volumes and other forms of cross-pla
 | How passphrase entry and fresh biometric evidence reach OP-TEE | [Trusted Paths into OP-TEE](./docs/en/Fully-Encrypted-Red-Box-Trusted-Paths.en.md) |
 | The dedicated terminal, its offline pairing, and the acceptance checks | [STM32 Red Box Lab Setup](./docs/en/Fully-Encrypted-Red-Box-STM32-Lab-Setup.en.md) |
 | Existing encryption systems and the design questions they raise | [Encryption Software Reference Study](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
+| Which chat owns strategy, software, and Red Box hardware | [Chat responsibilities and initialization prompts](./docs/en/Fully-Encrypted-Chat-Responsibilities.en.md) |
 
 The planned sequence starts with the portable password-or-passphrase container and verified recovery. Hardware-bound profiles follow when their enforcement has been qualified. Red Box requires evidence for the entire chain, from trusted input and capture through persistent key protection and offline recovery.
 

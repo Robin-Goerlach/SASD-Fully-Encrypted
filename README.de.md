@@ -52,6 +52,7 @@ Die langfristige Recherche betrachtet auch verschlüsselte Volumes und andere Fo
 | Wie Passphrase und Nachweis frischer Biometrie geschützt bis in OP-TEE gelangen sollen | [Vertrauenspfade bis in OP-TEE](./docs/de/Fully-Encrypted-Red-Box-Vertrauenspfade.de.md) |
 | Wie die STM32-Bedieneinheit offline gekoppelt und abgenommen werden soll | [STM32-Laboraufbau für die Red Box](./docs/de/Fully-Encrypted-Red-Box-STM32-Laboraufbau.de.md) |
 | Welche vorhandenen Verschlüsselungssysteme als Referenz untersucht wurden | [Referenzstudie zu Verschlüsselungssoftware, Englisch](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
+| Welche Themen in Strategie, Software und Red-Box-Hardware gehören | [Chat-Zuständigkeiten und Initialisierungsprompts](./docs/de/Fully-Encrypted-Chat-Zustaendigkeiten.de.md) |
 
 Die geplante Reihenfolge beginnt mit dem portablen Passwort- oder Passphrasencontainer und einer nachgewiesenen Wiederherstellung. Hardwaregebundene Stufen folgen, sobald ihre Freigaberegeln überprüft sind. Die Red Box setzt einen Nachweis für die gesamte Kette voraus, von geschützter Eingabe und Erfassung über die Schlüsselverwahrung bis zur Offline-Wiederherstellung.
 

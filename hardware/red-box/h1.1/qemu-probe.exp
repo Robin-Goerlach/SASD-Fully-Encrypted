@@ -1,0 +1,54 @@
+#!/usr/bin/expect -f
+# SPDX-License-Identifier: MIT
+# Run only a bounded baseline case and the project-owned TA; fail on timeout.
+set timeout 300
+log_file -noappend serial0.log
+# QEMU_CHECK_ARGS contains quoting for the kernel command line; parse it
+# once as shell syntax from the reviewed build makefile (not from the guest).
+set qemu_command [format {exec "%s" %s} $::env(QEMU) $::env(QEMU_ARGS)]
+spawn sh -c $qemu_command
+expect {
+    -re {Kernel panic} { exit 1 }
+    -re {login:} { send -- "root\r" }
+    timeout { puts stderr "H1.1 boot timeout"; exit 1 }
+    eof { puts stderr "QEMU terminated before login"; exit 1 }
+}
+expect {
+    -re {# $} {}
+    timeout { puts stderr "H1.1 login timeout"; exit 1 }
+    eof { exit 1 }
+}
+
+# The output sentinel contains a numeric status only after command completion.
+# The terminal's input echo contains the literal format string, not that status.
+proc run_check {command tag} {
+    send -- "$command; printf '\\n${tag}=%d\\n' \$?\r"
+    set success_pattern [format {\r?\n%s=0\r?\n} $tag]
+    set failure_pattern [format {\r?\n%s=[0-9]+\r?\n} $tag]
+    expect -re $success_pattern {} \
+           -re $failure_pattern { puts stderr "$tag failed"; exit 1 } \
+           timeout { puts stderr "$tag timed out"; exit 1 } \
+           eof { exit 1 }
+    expect {
+        -re {# $} {}
+        timeout { exit 1 }
+        eof { exit 1 }
+    }
+}
+run_check "xtest 1001" "SASD_H11_XTEST_RC"
+run_check "sasd_red_box_h11_probe" "SASD_H11_PROBE_RC"
+
+# Both programs exited successfully; separately check their evidence in the
+# runner script, including the TA's secure-world marker.
+send -- "poweroff -f\r"
+set timeout 60
+expect {
+    eof {}
+    timeout { puts stderr "QEMU did not power off"; exit 1 }
+}
+set result [wait]
+if {[lindex $result 2] != 0 || [lindex $result 3] != 0} {
+    puts stderr "QEMU exited abnormally: $result"
+    exit 1
+}
+puts "H1.1 guest checks completed"

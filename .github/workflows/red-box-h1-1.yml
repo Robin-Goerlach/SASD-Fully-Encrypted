@@ -1,0 +1,76 @@
+name: Red Box H1.1 virtual baseline
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'hardware/red-box/h1.1/**'
+      - '.github/workflows/red-box-h1-1.yml'
+permissions:
+  contents: read
+concurrency:
+  group: red-box-h1-1-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  qemu:
+    # Standard public-repository runner only; no paid/private runs or artifacts.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-22.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Record environment and install upstream prerequisites
+        shell: bash
+        run: |
+          set -euxo pipefail
+          uname -a
+          df -h
+          free -h
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            acpica-tools autoconf automake bc bison build-essential ccache cpio \
+            cmake curl device-tree-compiler e2tools expect flex gdisk git \
+            libgnutls28-dev libattr1-dev libcap-ng-dev libfdt-dev libftdi-dev \
+            libglib2.0-dev libgmp3-dev libhidapi-dev libmpc-dev libncurses5-dev \
+            libpixman-1-dev libslirp-dev libssl-dev libtool libusb-1.0-0-dev \
+            mtools netcat-openbsd ninja-build pkg-config python3-cryptography \
+            python3-pip python3-pyelftools python3-serial python3-tomli \
+            python-is-python3 repo rsync swig unzip uuid-dev wget xsltproc \
+            xz-utils zlib1g-dev
+          df -h
+      - name: Build and execute H1.1
+        shell: bash
+        env:
+          JOBS: '4'
+        run: |
+          set -uo pipefail
+          WORK="$RUNNER_TEMP/sasd-h11"
+          LOG="$RUNNER_TEMP/sasd-h11.log"
+          bash hardware/red-box/h1.1/run-qemu.sh "$WORK" >"$LOG" 2>&1 &
+          pid=$!
+          # Periodic bounded progress messages without uploading build images.
+          while kill -0 "$pid" 2>/dev/null; do
+            tail -n 8 "$LOG" || true
+            df -h "$RUNNER_TEMP"
+            sleep 60
+          done
+          rc=0
+          wait "$pid" || rc=$?
+          tail -n 100 "$LOG" || true
+          if [[ -d "$WORK/evidence" ]]; then
+            for name in result.txt repo-version.txt resolved-manifest.xml manifest.sha256 toolchain-download.patch aarch64-version.txt aarch32-version.txt toolchains.sha256 artifacts.sha256 linkmap-path.txt linkmaps.sha256; do
+              if [[ -f "$WORK/evidence/$name" ]]; then
+                echo "=== $name ==="
+                cat "$WORK/evidence/$name"
+              fi
+            done
+          fi
+          for name in serial0.log serial1.log; do
+            if [[ -f "$WORK/source/out/bin/$name" ]]; then
+              echo "=== $name (last 100 lines) ==="
+              tail -n 100 "$WORK/source/out/bin/$name"
+            fi
+          done
+          exit "$rc"

@@ -8,6 +8,8 @@ The user chooses the protection level when creating a container. A straightforwa
 
 **Project status.** The repository is in the design and evaluation phase. It contains requirements, a threat model, architecture drafts, a platform assessment, and a lab plan. There is no usable encryption application or container format release here yet. Hardware combinations discussed in the documents are candidates for evaluation.
 
+**Software development (28 Dec 2026).** S0 feasibility is planned; environment preflight was possible, the actual backend run is blocked. Linux/cryptsetup is a lab candidate, not an approved format. Ordinary LUKS2 with AES-XTS does not satisfy the existing authenticated payload requirements. Security requirements remain binding; synthetic data only until acceptance.
+
 ## Choose a protection level for each container
 
 | Planned level | Required to open | Typical use |
@@ -52,6 +54,9 @@ The long-term research scope also considers volumes and other forms of cross-pla
 | How passphrase entry and fresh biometric evidence reach OP-TEE | [Trusted Paths into OP-TEE](./docs/en/Fully-Encrypted-Red-Box-Trusted-Paths.en.md) |
 | The dedicated terminal, its offline pairing, and the acceptance checks | [STM32 Red Box Lab Setup](./docs/en/Fully-Encrypted-Red-Box-STM32-Lab-Setup.en.md) |
 | Existing encryption systems and the design questions they raise | [Encryption Software Reference Study](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
+| How the software milestones and historical feature comparison are planned | [Software roadmap and TrueCrypt matrix](./docs/en/Fully-Encrypted-Software-Roadmap.en.md) |
+| Which volume backend candidate and integrity limits apply to S0 | [ADR-SW-001 – backend and security boundaries](./docs/en/Fully-Encrypted-Software-Backend.en.md) |
+| What the first lab preflight observed and how to perform the actual test | [S0 lab finding and next S1 slice](./docs/en/Fully-Encrypted-S0-Lab.en.md) |
 | Which chat owns strategy, software, and Red Box hardware | [Chat responsibilities and initialization prompts](./docs/en/Fully-Encrypted-Chat-Responsibilities.en.md) |
 
 The planned sequence starts with the portable password-or-passphrase container and verified recovery. Hardware-bound profiles follow when their enforcement has been qualified. Red Box requires evidence for the entire chain, from trusted input and capture through persistent key protection and offline recovery.

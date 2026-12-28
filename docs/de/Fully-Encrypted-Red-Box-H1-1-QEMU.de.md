@@ -43,3 +43,7 @@ Lokaler Befund am 28.12.2026: Debian 13/x86-64, GCC und Bash vorhanden, QEMU/ARM
 Der Runner schreibt Manifest, öffentliche Prüfsummen, Versionsangaben, Patch, Linkmap-Hashes, Konsolenlogs und Exitstatus unter `evidence/`. Auf CI werden nur Manifest, Hashes und begrenzte Log-Auszüge ausgegeben; keine Build-Images oder Schlüssel gespeichert. Ein tatsächlicher CI-Run und sein eindeutiges Ergebnis sind als eigener Laufbefund nachzutragen, nicht als bestandene Prüfung aus dem Workflow-Quelltext abzuleiten.
 
 **H1.1 bleibt offen, bis der Original-Build und die Laufnachweise vorliegen. H1.2 wird nicht begonnen.**
+
+## Erster CI-Lauf
+
+[Workflow-Lauf #1](https://github.com/Robin-Goerlach/SASD-Fully-Encrypted/actions/runs/52277912157) wurde durch den Push von [`1d6dd946fbe4c5edf719e4e0cac80c45fb6e4ebc`](https://github.com/Robin-Goerlach/SASD-Fully-Encrypted/commit/1d6dd946fbe4c5edf719e4e0cac80c45fb6e4ebc) gestartet. Status beim Abruf: `in_progress`. Dieser Befund ist eine Momentaufnahme, kein Abnahmenachweis; der verlinkte Lauf zeigt den aktuellen Status. Keine erneute Ausführung durch diese reine Dokumentationsänderung.

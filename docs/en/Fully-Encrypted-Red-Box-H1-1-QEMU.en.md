@@ -43,3 +43,7 @@ Local finding on 28 December 2026: Debian 13/x86-64, GCC and Bash available, QEM
 The runner writes manifest, public hashes, version details, patch, link map hashes, console logs and exit status under `evidence/`. CI prints only the manifest, hashes and bounded log excerpts; no build images or keys are uploaded. An actual CI run and its definite result must be recorded as separate runtime evidence, not inferred from workflow source as a passing test.
 
 **H1.1 remains open until the original build and runtime evidence exist. H1.2 is not started.**
+
+## First CI run
+
+[Workflow run #1](https://github.com/Robin-Goerlach/SASD-Fully-Encrypted/actions/runs/52277912157) was triggered by the push of [`1d6dd946fbe4c5edf719e4e0cac80c45fb6e4ebc`](https://github.com/Robin-Goerlach/SASD-Fully-Encrypted/commit/1d6dd946fbe4c5edf719e4e0cac80c45fb6e4ebc). Status when checked: `in_progress`. This is a snapshot, not acceptance evidence; the linked run shows the current state. This documentation-only change does not rerun it.

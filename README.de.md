@@ -8,6 +8,8 @@ Beim Erstellen eines Containers wählt der Nutzer die Schutzstufe. Für einen ei
 
 **Projektstand.** Das Repository befindet sich in der Entwurfs- und Prüfphase. Es enthält Anforderungen, ein Bedrohungsmodell, Architekturentwürfe, eine Plattformbewertung und einen Laborplan. Eine nutzbare Verschlüsselungsanwendung und ein freigegebenes Containerformat stehen noch aus. Die dokumentierten Hardwarekombinationen sind Prüfkandidaten.
 
+**Softwareentwicklung (28.12.2026).** S0-Machbarkeit ist geplant; der Umgebungs-Preflight war möglich, der echte Backend-Lauf ist blockiert. Linux/cryptsetup ist ein Laborkandidat, kein freigegebenes Format. Reguläres LUKS2 mit AES-XTS erfüllt die bestehenden Anforderungen an authentifizierte Nutzdaten nicht. Die Sicherheitsanforderungen bleiben verbindlich; nur synthetische Testdaten bis zur Abnahme.
+
 ## Für jeden Container die passende Schutzstufe
 
 | Geplante Schutzstufe | Zum Öffnen erforderlich | Typischer Einsatz |
@@ -52,6 +54,9 @@ Die langfristige Recherche betrachtet auch verschlüsselte Volumes und andere Fo
 | Wie Passphrase und Nachweis frischer Biometrie geschützt bis in OP-TEE gelangen sollen | [Vertrauenspfade bis in OP-TEE](./docs/de/Fully-Encrypted-Red-Box-Vertrauenspfade.de.md) |
 | Wie die STM32-Bedieneinheit offline gekoppelt und abgenommen werden soll | [STM32-Laboraufbau für die Red Box](./docs/de/Fully-Encrypted-Red-Box-STM32-Laboraufbau.de.md) |
 | Welche vorhandenen Verschlüsselungssysteme als Referenz untersucht wurden | [Referenzstudie zu Verschlüsselungssoftware, Englisch](./docs/en/ENCRYPTION-SOFTWARE-REFERENCE.md) |
+| Wie die Softwareentwicklung bis zum historischen Funktionsumfang geplant wird | [Software-Roadmap und TrueCrypt-Matrix](./docs/de/Fully-Encrypted-Software-Roadmap.de.md) |
+| Welcher Volume-Backend-Kandidat und welche Integritätsgrenze für S0 gelten | [ADR-SW-001 – Backend und Sicherheitsgrenzen](./docs/de/Fully-Encrypted-Software-Backend.de.md) |
+| Was im ersten Labor-Preflight beobachtet wurde und wie der echte Test nachgeholt wird | [S0-Laborbefund und nächster S1-Schnitt](./docs/de/Fully-Encrypted-S0-Labor.de.md) |
 | Welche Themen in Strategie, Software und Red-Box-Hardware gehören | [Chat-Zuständigkeiten und Initialisierungsprompts](./docs/de/Fully-Encrypted-Chat-Zustaendigkeiten.de.md) |
 
 Die geplante Reihenfolge beginnt mit dem portablen Passwort- oder Passphrasencontainer und einer nachgewiesenen Wiederherstellung. Hardwaregebundene Stufen folgen, sobald ihre Freigaberegeln überprüft sind. Die Red Box setzt einen Nachweis für die gesamte Kette voraus, von geschützter Eingabe und Erfassung über die Schlüsselverwahrung bis zur Offline-Wiederherstellung.
